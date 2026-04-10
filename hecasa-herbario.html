@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herbario HECASA – Universidad de Pamplona</title>
+  <meta name="description" content="Herbario HECASA de la Universidad de Pamplona – colección botánica, investigación y conservación de la flora del Catatumbo y Norte de Santander." />
+  <meta name="keywords" content="herbario, HECASA, Universidad de Pamplona, botánica, flora, Catatumbo, Colombia" />
+  <meta property="og:title" content="Herbario HECASA – Universidad de Pamplona" />
+  <meta property="og:description" content="Colección botánica científica del Catatumbo y Norte de Santander." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://hecasa.unipamplona.edu.co" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --cream:      #f5f0e8;
+      --cream-dark: #ede5d4;
+      --parchment:  #d9cdb8;
+      --earth:      #7a5c3a;
+      --earth-dark: #5c4228;
+      --earth-light:#a07850;
+      --moss:       #3d5a3e;
+      --moss-light: #567a58;
+      --moss-pale:  #8aab8c;
+      --gold:       #b8922a;
+      --gold-light: #d4af5a;
+      --gold-pale:  #e8d49a;
+      --ink:        #2a2218;
+      --ink-soft:   #4a3f30;
+      --muted:      #7a7060;
+      --shadow:     rgba(42,34,24,.15);
+      --shadow-deep:rgba(42,34,24,.28);
+
+      /* dark mode overrides */
+      --bg:         var(--cream);
+      --surface:    #ffffff;
+      --surface2:   var(--cream-dark);
+      --text:       var(--ink);
+      --text-soft:  var(--ink-soft);
+      --border:     var(--parchment);
+      --nav-bg:     rgba(245,240,232,.92);
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Crimson Pro', Georgia, serif;
+
+      --radius:  6px;
+      --radius-lg: 14px;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    [data-theme="dark"] {
+      --bg:        #1c1810;
+      --surface:   #26211a;
+      --surface2:  #2e2820;
+      --text:      #e8dfc8;
+      --text-soft: #bdb09a;
+      --border:    #3e3528;
+      --nav-bg:    rgba(26,21,13,.92);
+      --cream:     #e8dfc8;
+      --shadow:    rgba(0,0,0,.35);
+      --shadow-deep:rgba(0,0,0,.5);
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 1.1rem;
+      transition: background var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--parchment); border-radius: 10px; }
+
+    /* ── UTILITIES ── */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+    .section-label {
+      font-family: var(--font-body);
+      font-size: .78rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      display: block;
+      margin-bottom: .5rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--moss);
+    }
+    [data-theme="dark"] .section-title { color: var(--gold-light); }
+    .section-subtitle {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: var(--text-soft);
+      max-width: 600px;
+      margin-top: .5rem;
+      font-style: italic;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 1rem 0 2rem;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .7rem 1.6rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--moss);
+      color: var(--cream);
+      border: 2px solid var(--moss);
+    }
+    .btn-primary:hover { background: var(--moss-light); border-color: var(--moss-light); transform: translateY(-2px); box-shadow: 0 6px 20px var(--shadow-deep); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+    }
+    .btn-outline:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+    .tag {
+      display: inline-block;
+      padding: .22rem .7rem;
+      border-radius: 20px;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .tag-active   { background: rgba(61,90,62,.15); color: var(--moss); }
+    .tag-finished { background: rgba(184,146,42,.15); color: var(--gold); }
+    .tag-paused   { background: rgba(122,92,58,.15); color: var(--earth); }
+    [data-theme="dark"] .tag-active   { background: rgba(138,171,140,.2); color: var(--moss-pale); }
+    [data-theme="dark"] .tag-finished { background: rgba(212,175,90,.2); color: var(--gold-light); }
+
+    .page { display: none; animation: fadeIn .45s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+
+    /* ── NAV ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled { box-shadow: 0 4px 24px var(--shadow); }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: .8rem;
+      cursor: pointer;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: var(--moss);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--moss);
+      line-height: 1.1;
+    }
+    [data-theme="dark"] .nav-logo-text { color: var(--gold-light); }
+    .nav-logo-sub {
+      font-size: .7rem;
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: .04em;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: .2rem;
+      flex-wrap: nowrap;
+    }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: .92rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--text-soft);
+      padding: .35rem .65rem;
+      border-radius: var(--radius);
+      transition: color var(--transition), background var(--transition);
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--moss); background: rgba(61,90,62,.1); }
+    [data-theme="dark"] .nav-links a:hover, [data-theme="dark"] .nav-links a.active { color: var(--gold-light); background: rgba(212,175,90,.1); }
+    .nav-actions { display: flex; align-items: center; gap: .5rem; }
+    .btn-dark-toggle {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      background: var(--surface2);
+      transition: all var(--transition);
+    }
+    .btn-dark-toggle:hover { background: var(--gold-pale); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      width: 36px; height: 36px; justify-content: center; align-items: center;
+      border-radius: var(--radius); border: 1px solid var(--border);
+      background: var(--surface2);
+    }
+    .hamburger span { width: 18px; height: 2px; background: var(--text-soft); border-radius: 2px; transition: all .3s; }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      gap: .3rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      padding: .6rem .5rem;
+      border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--moss); }
+    [data-theme="dark"] .mobile-menu a:hover { color: var(--gold-light); }
+
+    /* ── HERO ── */
+    #hero-section {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 70% 30%, rgba(61,90,62,.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 80%, rgba(184,146,42,.08) 0%, transparent 50%),
+        var(--bg);
+      display: flex; align-items: center;
+      padding: 100px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle, var(--parchment) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: .35;
+      pointer-events: none;
+    }
+    [data-theme="dark"] .hero-bg-pattern { opacity: .08; }
+    .hero-leaf {
+      position: absolute;
+      font-size: 8rem;
+      opacity: .06;
+      pointer-events: none;
+      animation: floatLeaf 8s ease-in-out infinite;
+    }
+    .hero-leaf:nth-child(1) { top: 10%; right: 8%; animation-delay: 0s; }
+    .hero-leaf:nth-child(2) { bottom: 15%; left: 4%; animation-delay: 3s; font-size: 5rem; }
+    .hero-leaf:nth-child(3) { top: 40%; right: 20%; font-size: 6rem; animation-delay: 1.5s; }
+    @keyframes floatLeaf { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-18px) rotate(6deg); } }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: rgba(61,90,62,.1);
+      border: 1px solid rgba(61,90,62,.2);
+      border-radius: 30px;
+      padding: .35rem 1rem;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 1.5rem;
+      animation: slideDown .7s ease both;
+    }
+    [data-theme="dark"] .hero-eyebrow { color: var(--moss-pale); border-color: rgba(138,171,140,.3); background: rgba(138,171,140,.1); }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.08;
+      color: var(--ink);
+      animation: slideDown .7s .1s ease both;
+    }
+    [data-theme="dark"] .hero-title { color: var(--cream); }
+    .hero-title em { color: var(--moss); font-style: italic; }
+    [data-theme="dark"] .hero-title em { color: var(--gold-light); }
+    .hero-subtitle {
+      font-family: var(--font-heading);
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--text-soft);
+      margin-top: 1.2rem;
+      max-width: 580px;
+      font-style: italic;
+      animation: slideDown .7s .2s ease both;
+    }
+    .hero-ctas {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      margin-top: 2.5rem;
+      animation: slideDown .7s .3s ease both;
+    }
+    .hero-stats {
+      display: flex; flex-wrap: wrap; gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      animation: slideDown .7s .4s ease both;
+    }
+    .stat-item {}
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .88rem;
+      color: var(--text-soft);
+      letter-spacing: .04em;
+      margin-top: .2rem;
+    }
+    @keyframes slideDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:none; } }
+
+    /* ── SECTIONS GENERIC ── */
+    .section { padding: 90px 0; }
+    .section-alt { background: var(--surface2); }
+    .section-header { margin-bottom: 3rem; }
+
+    /* ── HISTORIA ── */
+    .historia-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .historia-visual {
+      position: relative;
+    }
+    .historia-img-frame {
+      width: 100%; aspect-ratio: 4/5;
+      background: linear-gradient(145deg, var(--moss) 0%, var(--earth-dark) 100%);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 8px 12px 40px var(--shadow-deep);
+    }
+    .historia-img-frame::before {
+      content: '🌿';
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem; opacity: .25;
+    }
+    .historia-img-overlay {
+      position: absolute;
+      bottom: 1.2rem; left: 1.2rem; right: 1.2rem;
+      background: rgba(26,21,13,.7);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius);
+      padding: .8rem 1rem;
+      color: var(--gold-pale);
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: .95rem;
+    }
+    .historia-year-badge {
+      position: absolute; top: -16px; right: -16px;
+      width: 80px; height: 80px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(184,146,42,.4);
+    }
+    .historia-year-badge span:first-child { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--ink); line-height: 1; }
+    .historia-year-badge span:last-child { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+    .historia-text h3 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem; font-weight: 600;
+      color: var(--earth);
+      margin: 1.5rem 0 .7rem;
+    }
+    [data-theme="dark"] .historia-text h3 { color: var(--gold-light); }
+    .historia-text p { color: var(--text-soft); margin-bottom: 1rem; }
+    .timeline { margin-top: 2rem; border-left: 2px solid var(--gold-pale); padding-left: 1.5rem; }
+    .timeline-item { position: relative; margin-bottom: 1.4rem; }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: -1.95rem; top: .4rem;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+    }
+    .timeline-year { font-family: var(--font-heading); font-size: .85rem; font-weight: 700; color: var(--gold); letter-spacing: .06em; }
+    .timeline-desc { font-size: .98rem; color: var(--text-soft); }
+
+    /* ── SERVICIOS ── */
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .servicio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .servicio-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--moss), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .servicio-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px var(--shadow-deep); border-color: var(--gold-pale); }
+    .servicio-card:hover::before { transform: scaleX(1); }
+    .servicio-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(61,90,62,.15), rgba(184,146,42,.1));
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid var(--border);
+    }
+    .servicio-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--moss);
+      margin-bottom: .5rem;
+    }
+    [data-theme="dark"] .servicio-card h3 { color: var(--gold-light); }
+    .servicio-card p { font-size: .98rem; color: var(--text-soft); }
+
+    /* ── RECOLECCIÓN ── */
+    .recoleccion-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+      counter-reset: step;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem 1.5rem;
+      position: relative;
+      counter-increment: step;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px var(--shadow); }
+    .step-card::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--font-display);
+      font-size: 3.5rem; font-weight: 700;
+      color: var(--gold-pale);
+      line-height: 1;
+      display: block;
+      margin-bottom: .6rem;
+    }
+    [data-theme="dark"] .step-card::before { color: rgba(212,175,90,.2); }
+    .step-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--earth);
+      margin-bottom: .5rem;
+    }
+    [data-theme="dark"] .step-card h3 { color: var(--gold-light); }
+    .step-card p { font-size: .95rem; color: var(--text-soft); }
+    .step-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+    .recoleccion-note {
+      margin-top: 2.5rem;
+      background: linear-gradient(135deg, rgba(61,90,62,.08), rgba(184,146,42,.06));
+      border: 1px solid rgba(61,90,62,.2);
+      border-left: 4px solid var(--moss);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.5rem;
+      font-family: var(--font-heading);
+      font-style: italic;
+      color: var(--text-soft);
+    }
+
+    /* ── EQUIPO ── */
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .miembro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      text-align: center;
+    }
+    .miembro-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px var(--shadow-deep); }
+    .miembro-avatar {
+      width: 100%; height: 180px;
+      background: linear-gradient(145deg, var(--moss) 0%, var(--earth-dark) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .miembro-avatar::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+      background: linear-gradient(to top, rgba(0,0,0,.3), transparent);
+    }
+    .miembro-info { padding: 1.2rem; }
+    .miembro-name {
+      font-family: var(--font-heading);
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--text);
+    }
+    .miembro-role {
+      font-size: .82rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin: .25rem 0 .6rem;
+    }
+    .miembro-bio { font-size: .9rem; color: var(--text-soft); }
+
+    /* ── EVENTOS ── */
+    .eventos-filter {
+      display: flex; gap: .5rem; flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      padding: .4rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      font-size: .85rem; font-weight: 600;
+      color: var(--text-soft);
+      background: var(--surface);
+      transition: all var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--moss); color: var(--cream); border-color: var(--moss); }
+    [data-theme="dark"] .filter-btn.active, [data-theme="dark"] .filter-btn:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+    .eventos-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .evento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.8rem;
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 1.5rem;
+      align-items: start;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .evento-card:hover { transform: translateX(4px); box-shadow: 0 8px 24px var(--shadow); }
+    .evento-date {
+      background: linear-gradient(145deg, var(--moss), var(--moss-light));
+      border-radius: var(--radius);
+      padding: .6rem .4rem;
+      text-align: center;
+      color: var(--cream);
+      flex-shrink: 0;
+    }
+    .evento-date .day { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; }
+    .evento-date .month { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .evento-body h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--text);
+      margin-bottom: .3rem;
+    }
+    .evento-meta { font-size: .88rem; color: var(--text-soft); display: flex; flex-wrap: wrap; gap: .8rem; }
+    .evento-meta span { display: flex; align-items: center; gap: .3rem; }
+    .evento-type { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--earth); }
+
+    /* ── PROYECTOS ── */
+    .proyectos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .proyecto-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .proyecto-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px var(--shadow-deep); }
+    .proyecto-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+    .proyecto-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--text);
+      flex: 1; padding-right: 1rem;
+    }
+    .proyecto-card p { font-size: .95rem; color: var(--text-soft); margin-bottom: 1rem; }
+    .proyecto-progress { margin-top: 1rem; }
+    .progress-label { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); margin-bottom: .4rem; }
+    .progress-bar { height: 6px; background: var(--surface2); border-radius: 10px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--moss), var(--gold)); border-radius: 10px; transition: width 1s ease; }
+    .proyecto-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .88rem; color: var(--text-soft); }
+
+    /* ── PUBLICACIONES ── */
+    .pub-search-bar {
+      display: flex; gap: .8rem;
+      margin-bottom: 2rem;
+    }
+    .pub-search-bar input {
+      flex: 1;
+      padding: .7rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: border-color var(--transition);
+    }
+    .pub-search-bar input:focus { outline: none; border-color: var(--moss); }
+    .pub-search-bar input::placeholder { color: var(--muted); }
+    .publicaciones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .pub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: flex; flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .pub-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px var(--shadow-deep); }
+    .pub-type {
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+    .pub-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: .5rem;
+    }
+    .pub-authors { font-size: .88rem; color: var(--text-soft); font-style: italic; }
+    .pub-journal { font-size: .85rem; color: var(--moss); margin: .4rem 0; font-weight: 600; }
+    [data-theme="dark"] .pub-journal { color: var(--moss-pale); }
+    .pub-abstract { font-size: .9rem; color: var(--text-soft); margin: .6rem 0; flex: 1; }
+    .pub-footer { display: flex; align-items: center; justify-content: space-between; margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+    .pub-link { color: var(--gold); font-weight: 600; font-size: .88rem; transition: color var(--transition); }
+    .pub-link:hover { color: var(--gold-light); }
+
+    /* ── PRESENCIA INSTITUCIONAL ── */
+    .institucional-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .inst-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .inst-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px var(--shadow); }
+    .inst-logo {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--moss), var(--earth));
+      margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+    }
+    .inst-card h3 { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: .3rem; }
+    .inst-card p { font-size: .85rem; color: var(--text-soft); }
+    .inst-type { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: .4rem; }
+
+    /* ── CONTACTO ── */
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contacto-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--moss);
+      margin-bottom: 1.5rem;
+    }
+    [data-theme="dark"] .contacto-info h3 { color: var(--gold-light); }
+    .contacto-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.2rem;
+    }
+    .contacto-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(61,90,62,.1);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .contacto-item strong { display: block; font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: .2rem; }
+    .contacto-item span { font-size: .98rem; color: var(--text-soft); }
+    .contacto-form-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+    .contacto-form-wrapper h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: .85rem; font-weight: 700;
+      letter-spacing: .05em; text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: .4rem;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: .7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      appearance: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--moss);
+      box-shadow: 0 0 0 3px rgba(61,90,62,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-success {
+      display: none;
+      background: rgba(61,90,62,.1);
+      border: 1px solid rgba(61,90,62,.3);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      color: var(--moss);
+      font-weight: 600;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    [data-theme="dark"] .form-success { color: var(--moss-pale); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--cream-dark);
+      padding: 3.5rem 0 1.5rem;
+    }
+    [data-theme="dark"] footer { background: #0e0d09; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand {}
+    .footer-logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: .4rem;
+    }
+    .footer-tagline { font-style: italic; font-size: .95rem; color: rgba(229,218,195,.5); margin-bottom: 1rem; }
+    .footer-col h4 {
+      font-family: var(--font-body);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .8rem;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: .4rem; }
+    .footer-col ul li a {
+      font-size: .92rem;
+      color: rgba(229,218,195,.6);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
+      font-size: .85rem;
+      color: rgba(229,218,195,.4);
+    }
+    .footer-bottom a { color: var(--gold); transition: color var(--transition); }
+    .footer-bottom a:hover { color: var(--gold-light); }
+
+    /* ── BACK TO TOP ── */
+    #back-top {
+      position: fixed; bottom: 1.8rem; right: 1.8rem;
+      width: 44px; height: 44px;
+      background: var(--moss);
+      color: var(--cream);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 16px var(--shadow-deep);
+      opacity: 0; pointer-events: none;
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 999;
+    }
+    #back-top.visible { opacity: 1; pointer-events: auto; }
+    #back-top:hover { transform: translateY(-3px); background: var(--moss-light); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .historia-grid, .contacto-grid { grid-template-columns: 1fr; }
+      .historia-visual { max-width: 380px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .hero-stats { gap: 1.5rem; }
+      .evento-card { grid-template-columns: 55px 1fr; }
+      .evento-card .evento-type { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="navigate('inicio')">
+      <div class="nav-logo-icon">🌿</div>
+      <div>
+        <div class="nav-logo-text">HECASA</div>
+        <div class="nav-logo-sub">U. de Pamplona</div>
+      </div>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#" onclick="navigate('inicio')" data-page="inicio">Inicio</a>
+      <a href="#" onclick="navigate('historia')" data-page="historia">Historia</a>
+      <a href="#" onclick="navigate('servicios')" data-page="servicios">Servicios</a>
+      <a href="#" onclick="navigate('recoleccion')" data-page="recoleccion">Recolección</a>
+      <a href="#" onclick="navigate('equipo')" data-page="equipo">Equipo</a>
+      <a href="#" onclick="navigate('eventos')" data-page="eventos">Eventos</a>
+      <a href="#" onclick="navigate('proyectos')" data-page="proyectos">Proyectos</a>
+      <a href="#" onclick="navigate('publicaciones')" data-page="publicaciones">Publicaciones</a>
+      <a href="#" onclick="navigate('institucional')" data-page="institucional">Alianzas</a>
+      <a href="#" onclick="navigate('contacto')" data-page="contacto">Contacto</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-dark-toggle" onclick="toggleDark()" aria-label="Alternar modo oscuro" id="darkBtn">🌙</button>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="navigate('inicio')">🏠 Inicio</a>
+    <a href="#" onclick="navigate('historia')">📜 Historia</a>
+    <a href="#" onclick="navigate('servicios')">🌱 Servicios</a>
+    <a href="#" onclick="navigate('recoleccion')">🍂 Recolección</a>
+    <a href="#" onclick="navigate('equipo')">👩‍🔬 Equipo</a>
+    <a href="#" onclick="navigate('eventos')">📆 Eventos</a>
+    <a href="#" onclick="navigate('proyectos')">🧪 Proyectos</a>
+    <a href="#" onclick="navigate('publicaciones')">📚 Publicaciones</a>
+    <a href="#" onclick="navigate('institucional')">🏛 Alianzas</a>
+    <a href="#" onclick="navigate('contacto')">📞 Contacto</a>
+  </div>
+</nav>
+
+<!-- ═══ INICIO ═══ -->
+<main id="app">
+<article id="page-inicio" class="page active" role="main">
+  <section id="hero-section" aria-labelledby="hero-title">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-leaf">🌿</div>
+    <div class="hero-leaf">🍃</div>
+    <div class="hero-leaf">🌱</div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span>🌿</span>
+          <span>Herbario Catatumbo Sarare</span>
+        </div>
+        <h1 class="hero-title" id="hero-title">
+          Preservando la <em>flora</em><br>del Catatumbo
+        </h1>
+        <p class="hero-subtitle">
+          Colección botánica científica de la Universidad de Pamplona dedicada a la investigación, conservación y documentación de la biodiversidad vegetal del norte de Santander y la región del Catatumbo.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="navigate('publicaciones')">📚 Ver Publicaciones</button>
+          <button class="btn btn-outline" onclick="navigate('contacto')">Contáctanos</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">4.200+</div>
+            <div class="stat-label">Especímenes catalogados</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">38</div>
+            <div class="stat-label">Años de investigación</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">620+</div>
+            <div class="stat-label">Especies registradas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">12</div>
+            <div class="stat-label">Investigadores activos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick nav cards -->
+  <section class="section" aria-label="Acceso rápido a secciones">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">¿Qué hacemos?</span>
+        <h2 class="section-title">Ciencia al servicio de la naturaleza</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="servicios-grid">
+        <div class="servicio-card" style="cursor:pointer" onclick="navigate('servicios')">
+          <div class="servicio-icon">🔬</div>
+          <h3>Identificación botánica</h3>
+          <p>Determinación taxonómica precisa de especímenes vegetales para investigadores, estudiantes e instituciones.</p>
+        </div>
+        <div class="servicio-card" style="cursor:pointer" onclick="navigate('recoleccion')">
+          <div class="servicio-icon">🌿</div>
+          <h3>Recolección de campo</h3>
+          <p>Expediciones científicas para la recolección, prensado y catalogación de nuevos ejemplares botánicos.</p>
+        </div>
+        <div class="servicio-card" style="cursor:pointer" onclick="navigate('publicaciones')">
+          <div class="servicio-icon">📄</div>
+          <h3>Publicaciones científicas</h3>
+          <p>Artículos y reportes sobre diversidad florística, nuevos registros y estudios taxonómicos regionales.</p>
+        </div>
+        <div class="servicio-card" style="cursor:pointer" onclick="navigate('equipo')">
+          <div class="servicio-icon">👩‍🔬</div>
+          <h3>Formación e investigación</h3>
+          <p>Apoyo a proyectos de grado, pasantías y semilleros de investigación en ciencias biológicas y afines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ═══ HISTORIA ═══ -->
+<article id="page-historia" class="page" aria-labelledby="historia-title">
+  <section class="section">
+    <div class="container">
+      <div class="historia-grid">
+        <div class="historia-visual">
+          <div class="historia-img-frame" role="img" aria-label="Imagen histórica del herbario">
+            <div class="historia-img-overlay">
+              "Un fragmento vivo de la naturaleza<br>del Catatumbo, preservado para siempre."
+            </div>
+          </div>
+          <div class="historia-year-badge"><span>1986</span><span>Fundación</span></div>
+        </div>
+        <div class="historia-text">
+          <span class="section-label">Nuestra historia</span>
+          <h2 class="section-title" id="historia-title">Tres décadas cuidando la flora del Norte de Santander</h2>
+          <div class="divider"></div>
+          <p>El Herbario HECASA (Herbario Catatumbo Sarare) fue fundado en 1986 en el seno de la Universidad de Pamplona como respuesta a la necesidad de documentar y preservar la riqueza florística de una de las regiones más biodiversas de Colombia: la cuenca del Catatumbo y la serranía del Sarare.</p>
+          <p>Desde sus inicios, el herbario ha sido el pilar de la investigación botánica regional, colaborando con el Instituto Humboldt, el Jardín Botánico de Bogotá y redes internacionales de colecciones de historia natural.</p>
+          <h3>Hitos históricos</h3>
+          <div class="timeline" role="list">
+            <div class="timeline-item" role="listitem">
+              <div class="timeline-year">1986</div>
+              <div class="timeline-desc">Fundación oficial del Herbario HECASA bajo la dirección del Prof. Ernesto Leal.</div>
+            </div>
+            <div class="timeline-item" role="listitem">
+              <div class="timeline-year">1994</div>
+              <div class="timeline-desc">Primer registro de nueva especie para Colombia: <em>Miconia catatumbensis</em>.</div>
+            </div>
+            <div class="timeline-item" role="listitem">
+              <div class="timeline-year">2003</div>
+              <div class="timeline-desc">Digitalización de la colección e integración con la red GBIF.</div>
+            </div>
+            <div class="timeline-item" role="listitem">
+              <div class="timeline-year">2012</div>
+              <div class="timeline-desc">Renovación de instalaciones y laboratorio de preservación de tejidos.</div>
+            </div>
+            <div class="timeline-item" role="listitem">
+              <div class="timeline-year">2021</div>
+              <div class="timeline-desc">Superación de 4.000 especímenes catalogados y apertura del portal de consulta pública.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ═══ SERVICIOS ═══ -->
+<article id="page-servicios" class="page" aria-labelledby="servicios-title">
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Lo que ofrecemos</span>
+        <h2 class="section-title" id="servicios-title">Servicios del Herbario</h2>
+        <p class="section-subtitle">Ponemos nuestro conocimiento y colección al servicio de la comunidad científica, académica y educativa.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="servicios-grid">
+        <div class="servicio-card">
+          <div class="servicio-icon">🔬</div>
+          <h3>Identificación taxonómica</h3>
+          <p>Determinación morfológica de especímenes vegetales con emisión de certificado botánico. Tiempo de respuesta: 5–10 días hábiles.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">📦</div>
+          <h3>Préstamo de especímenes</h3>
+          <p>Préstamo de ejemplares de la colección para investigación a instituciones debidamente acreditadas según protocolo IPEN.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">🗂️</div>
+          <h3>Consulta de colección</h3>
+          <p>Acceso presencial o virtual a la base de datos de especímenes, fotografías de alta resolución y etiquetas originales.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">🎓</div>
+          <h3>Formación y capacitación</h3>
+          <p>Talleres de herborizacion, técnicas de prensado, preservación de tejidos y uso de claves taxonómicas.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">🗺️</div>
+          <h3>Inventarios florísticos</h3>
+          <p>Levantamientos de vegetación y estudios de diversidad florística para planes de manejo ambiental y EIA.</p>
+        </div>
+        <div class="servicio-card">
+          <div class="servicio-icon">🤝</div>
+          <h3>Asesoría a proyectos</h3>
+          <p>Acompañamiento a trabajos de grado, semilleros de investigación y proyectos institucionales relacionados con botánica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ═══ RECOLECCIÓN ═══ -->
+<article id="page-recoleccion" class="page" aria-labelledby="recoleccion-title">
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Metodología</span>
+        <h2 class="section-title" id="recoleccion-title">Proceso de Recolección de Ejemplares</h2>
+        <p class="section-subtitle">Cada espécimen que ingresa a nuestra colección sigue un riguroso protocolo científico para garantizar su calidad y trazabilidad.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="recoleccion-steps" role="list">
+        <div class="step-card" role="listitem">
+          <div class="step-icon">🗺️</div>
+          <h3>Planificación del muestreo</h3>
+          <p>Definición de áreas de colecta, épocas de floración y fructificación, y obtención de permisos ante la ANLA y CAS.</p>
+        </div>
+        <div class="step-card" role="listitem">
+          <div class="step-icon">🌿</div>
+          <h3>Colecta en campo</h3>
+          <p>Recolección de ramas con flores o frutos, anotación de datos de hábitat, coordenadas GPS y fotografías de contexto.</p>
+        </div>
+        <div class="step-card" role="listitem">
+          <div class="step-icon">🗜️</div>
+          <h3>Prensado y secado</h3>
+          <p>Montaje en prensa botánica con papel periódico y cartón corrugado. Secado en estufa a 60°C durante 72 horas.</p>
+        </div>
+        <div class="step-card" role="listitem">
+          <div class="step-icon">📋</div>
+          <h3>Etiquetado y montaje</h3>
+          <p>Montaje en cartulina libre de ácido, elaboración de etiqueta con datos taxonómicos, ecológicos y del colector.</p>
+        </div>
+        <div class="step-card" role="listitem">
+          <div class="step-icon">🔭</div>
+          <h3>Determinación botánica</h3>
+          <p>Revisión morfológica con lupa estereoscópica, consulta de claves y literatura especializada o envío a especialista.</p>
+        </div>
+        <div class="step-card" role="listitem">
+          <div class="step-icon">💾</div>
+          <h3>Digitalización</h3>
+          <p>Escaneo del espécimen, carga de datos en la base Darwin Core e integración automática con GBIF y SIB Colombia.</p>
+        </div>
+      </div>
+      <div class="recoleccion-note" role="note">
+        <strong>Nota:</strong> Todas las colectas se realizan bajo los lineamientos del Decreto 1376 de 2013 y la Política Nacional de Biodiversidad de Colombia. El herbario cuenta con permiso de recolección vigente ante la Corporación Autónoma Regional de Norte de Santander (CORPONOR).
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ═══ EQUIPO ═══ -->
+<article id="page-equipo" class="page" aria-labelledby="equipo-title">
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Las personas detrás del herbario</span>
+        <h2 class="section-title" id="equipo-title">Nuestro Equipo</h2>
+        <p class="section-subtitle">Investigadores, biólogos y estudiantes comprometidos con la ciencia botánica y la conservación del patrimonio natural.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="equipo-grid" role="list">
+        <div class="miembro-card" role="listitem">
+          <div class="miembro-avatar" role="img" aria-label="Dra. Carmen Rojas">🌺</div>
+          <div class="miembro-info">
+            <div class="miembro-name">Dra. Carmen Rojas</div>
+            <div class="miembro-role">Directora del Herbario</div>
+            <p class="miembro-bio">Doctora en Sistemática Vegetal, 20 años de experiencia en taxonomía de familias Melastomataceae y Rubiaceae.</p>
+          </div>
+        </div>
+        <div class="miembro-card" role="listitem">
+          <div class="miembro-avatar" role="img" aria-label="Dr. Juan Hernández">🌲</div>
+          <div class="miembro-info">
+            <div class="miembro-name">Dr. Juan Hernández</div>
+            <div class="miembro-role">Curador Principal</div>
+            <p class="miembro-bio">Especialista en pteridofitas y líquenes, coordinador de la colección micológica y briofitos del herbario.</p>
+          </div>
+        </div>
+        <div class="miembro-card" role="listitem">
+          <div class="miembro-avatar" role="img" aria-label="MSc. Lucía Villanueva">🌸</div>
+          <div class="miembro-info">
+            <div class="miembro-name">MSc. Lucía Villanueva</div>
+            <div class="miembro-role">Investigadora Asociada</div>
+            <p class="miembro-bio">Magíster en Biología, enfocada en etnobotánica y plantas medicinales de comunidades indígenas Barí y U'wa.</p>
+          </div>
+        </div>
+        <div class="miembro-card" role="listitem">
+          <div class="miembro-avatar" role="img" aria-label="Biol. Andrés Pinzón">🍀</div>
+          <div class="miembro-info">
+            <div class="miembro-name">Biol. Andrés Pinzón</div>
+            <div class="miembro-role">Colector de Campo</div>
+            <p class="miembro-bio">Biólogo con amplia experiencia en expediciones de campo en páramos y bosques húmedos del Catatumbo.</p>
+          </div>
+        </div>
+        <div class="miembro-card" role="listitem">
+          <div class="miembro-avatar" role="img" aria-label="Est. María Torres">🌼</div>
+          <div class="miembro-info">
+            <div class="miembro-name">María Torres</div>
+            <div class="miembro-role">Semillero de Investigación</div>
+            <p class="miembro-bio">Estudiante de Biología, trabajando en la digitalización de la colección de orquídeas del herbario.</p>
+          </div>
+        </div>
+        <div class="miembro-card" role="listitem">
+          <div class="miembro-avatar" role="img" aria-label="Biol. Felipe Castro">🌾</div>
+          <div class="miembro-info">
+            <div class="miembro-name">Biol. Felipe Castro</div>
+            <div class="miembro-role">Técnico de Laboratorio</div>
+            <p class="miembro-bio">Especialista en preparación y conservación de especímenes, mantenimiento de la colección de tejidos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ═══ EVENTOS ═══ -->
+<article id="page-eventos" class="page" aria-labelledby="eventos-title">
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Agenda académica</span>
+        <h2 class="section-title" id="eventos-title">Eventos</h2>
+        <p class="section-subtitle">Talleres, seminarios y jornadas de campo abiertas a la comunidad científica y estudiantil.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="eventos-filter" role="group" aria-label="Filtrar eventos">
+        <button class="filter-btn active" onclick="filterEventos('all', this)">Todos</button>
+        <button class="filter-btn" onclick="filterEventos('proximo', this)">Próximos</button>
+        <button class="filter-btn" onclick="filterEventos('pasado', this)">Pasados</button>
+        <button class="filter-btn" onclick="filterEventos('taller', this)">Talleres</button>
+        <button class="filter-btn" onclick="filterEventos('seminario', this)">Seminarios</button>
+      </div>
+      <div class="eventos-list" id="eventosList" role="list">
+        <div class="evento-card" data-tipo="taller" data-estado="proximo" role="listitem">
+          <div class="evento-date"><div class="day">14</div><div class="month">Feb</div></div>
+          <div class="evento-body">
+            <h3>Taller de Herborización y Técnicas de Prensado</h3>
+            <div class="evento-meta">
+              <span>🕘 9:00 AM – 1:00 PM</span>
+              <span>📍 Laboratorio HECASA, Edificio B</span>
+              <span>👥 Cupos: 20</span>
+            </div>
+            <p style="font-size:.92rem;color:var(--text-soft);margin-top:.5rem;">Taller práctico para estudiantes de ciencias biológicas sobre técnicas estándar de recolección y montaje de especímenes botánicos.</p>
+          </div>
+          <div class="evento-type">Taller · Próximo</div>
+        </div>
+        <div class="evento-card" data-tipo="seminario" data-estado="proximo" role="listitem">
+          <div class="evento-date"><div class="day">28</div><div class="month">Feb</div></div>
+          <div class="evento-body">
+            <h3>Seminario: Diversidad florística de los páramos andinos</h3>
+            <div class="evento-meta">
+              <span>🕘 2:00 PM – 5:00 PM</span>
+              <span>📍 Auditorio Francisco de Paula Santander</span>
+              <span>👥 Libre entrada</span>
+            </div>
+            <p style="font-size:.92rem;color:var(--text-soft);margin-top:.5rem;">Conferencia magistral del Dr. Pedro Arbeláez sobre los cambios en la composición florística de páramos bajo escenarios de cambio climático.</p>
+          </div>
+          <div class="evento-type">Seminario · Próximo</div>
+        </div>
+        <div class="evento-card" data-tipo="taller" data-estado="pasado" role="listitem">
+          <div class="evento-date" style="background:linear-gradient(145deg,var(--earth),var(--earth-dark))"><div class="day">10</div><div class="month">Dic</div></div>
+          <div class="evento-body">
+            <h3>Jornada de Campo – Bosques del Río Catatumbo</h3>
+            <div class="evento-meta">
+              <span>🕘 Día completo</span>
+              <span>📍 Municipio de Tibú, Norte de Santander</span>
+              <span>✅ Realizado</span>
+            </div>
+            <p style="font-size:.92rem;color:var(--text-soft);margin-top:.5rem;">Expedición botánica con participación de 15 estudiantes, registro de 48 nuevos especímenes y documentación fotográfica de la flora ribereña.</p>
+          </div>
+          <div class="evento-type" style="color:var(--earth-light)">Jornada · Pasado</div>
+        </div>
+        <div class="evento-card" data-tipo="seminario" data-estado="pasado" role="listitem">
+          <div class="evento-date" style="background:linear-gradient(145deg,var(--earth),var(--earth-dark))"><div class="day">18</div><div class="month">Nov</div></div>
+          <div class="evento-body">
+            <h3>Simposio Regional de Botánica – Norte de Santander 2024</h3>
+            <div class="evento-meta">
+              <span>🕘 2 días</span>
+              <span>📍 Universidad de Pamplona</span>
+              <span>✅ Realizado</span>
+            </div>
+            <p style="font-size:.92rem;color:var(--text-soft);margin-top:.5rem;">Evento académico con la participación de 8 instituciones nacionales, 22 ponencias y presentación de 3 nuevos registros para Colombia.</p>
+          </div>
+          <div class="evento-type" style="color:var(--earth-light)">Simposio · Pasado</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ═══ PROYECTOS ═══ -->
+<article id="page-proyectos" class="page" aria-labelledby="proyectos-title">
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Investigación activa</span>
+        <h2 class="section-title" id="proyectos-title">Proyectos</h2>
+        <p class="section-subtitle">Investigaciones en curso que amplían el conocimiento de la biodiversidad vegetal regional.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="proyectos-grid" role="list">
+        <div class="proyecto-card" role="listitem">
+          <div class="proyecto-header">
+            <h3>Flora vascular del Catatumbo: inventario y conservación</h3>
+            <span class="tag tag-active">Activo</span>
+          </div>
+          <p>Inventario sistemático de la flora vascular en 12 municipios de la cuenca del Catatumbo, con énfasis en especies endémicas y amenazadas. Financiado por Colciencias.</p>
+          <div class="proyecto-footer">
+            <span>👩‍🔬 Dra. Rojas · Dr. Hernández</span>
+            <span>📅 2022–2025</span>
+          </div>
+          <div class="proyecto-progress">
+            <div class="progress-label"><span>Avance</span><span>72%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+          </div>
+        </div>
+        <div class="proyecto-card" role="listitem">
+          <div class="proyecto-header">
+            <h3>Etnobotánica de comunidades indígenas del Sarare</h3>
+            <span class="tag tag-active">Activo</span>
+          </div>
+          <p>Documentación del conocimiento tradicional sobre plantas medicinales y útiles de las comunidades U'wa y Barí del departamento.</p>
+          <div class="proyecto-footer">
+            <span>👩‍🔬 MSc. Villanueva</span>
+            <span>📅 2023–2026</span>
+          </div>
+          <div class="proyecto-progress">
+            <div class="progress-label"><span>Avance</span><span>40%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+          </div>
+        </div>
+        <div class="proyecto-card" role="listitem">
+          <div class="proyecto-header">
+            <h3>Impacto del cambio climático en orquídeas epífitas</h3>
+            <span class="tag tag-paused">En pausa</span>
+          </div>
+          <p>Modelado de distribución de 45 especies de Orchidaceae bajo escenarios de cambio climático RCP 4.5 y 8.5 para Norte de Santander.</p>
+          <div class="proyecto-footer">
+            <span>👩‍🔬 Dra. Rojas</span>
+            <span>📅 2021–2024</span>
+          </div>
+          <div class="proyecto-progress">
+            <div class="progress-label"><span>Avance</span><span>55%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
+          </div>
+        </div>
+        <div class="proyecto-card" role="listitem">
+          <div class="proyecto-header">
+            <h3>Digitalización de la colección histórica 1986–2000</h3>
+            <span class="tag tag-finished">Finalizado</span>
+          </div>
+          <p>Escaneo, georeferenciación y carga en GBIF de 1.200 especímenes históricos del herbario, completando la colección digital.</p>
+          <div class="proyecto-footer">
+            <span>👩‍🔬 María Torres · Biol. Castro</span>
+            <span>📅 2022–2023</span>
+          </div>
+          <div class="proyecto-progress">
+            <div class="progress-label"><span>Avance</span><span>100%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+        <div class="proyecto-card" role="listitem">
+          <div class="proyecto-header">
+            <h3>Briófitos del páramo de Santurbán</h3>
+            <span class="tag tag-active">Activo</span>
+          </div>
+          <p>Catálogo de musgos, hepáticas y antoceros del páramo de Santurbán como bioindicadores del estado de conservación del ecosistema.</p>
+          <div class="proyecto-footer">
+            <span>👩‍🔬 Dr. Hernández</span>
+            <span>📅 2024–2026</span>
+          </div>
+          <div class="proyecto-progress">
+            <div class="progress-label"><span>Avance</span><span>18%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:18%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ═══ PUBLICACIONES ═══ -->
+<article id="page-publicaciones" class="page" aria-labelledby="publicaciones-title">
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Producción científica</span>
+        <h2 class="section-title" id="publicaciones-title">Publicaciones</h2>
+        <p class="section-subtitle">Artículos, capítulos y reportes derivados de la investigación del herbario.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="pub-search-bar" role="search">
+        <input type="search" id="pubSearch" placeholder="🔍 Buscar por título, autor o especie…" aria-label="Buscar publicaciones" oninput="searchPubs(this.value)" />
+      </div>
+      <div class="publicaciones-grid" id="pubGrid" role="list">
+        <div class="pub-card" role="listitem" data-search="nueva especie miconia rojas catatumbo">
+          <div class="pub-type">Artículo · Taxonomía</div>
+          <h3>Una nueva especie de Miconia (Melastomataceae) del Catatumbo, Colombia</h3>
+          <div class="pub-authors">Rojas, C., Hernández, J. & Morales, P.</div>
+          <div class="pub-journal">Phytotaxa · 2023, vol. 612(1): 41–52</div>
+          <p class="pub-abstract">Se describe e ilustra <em>Miconia catatumbicola</em> sp. nov., nueva para la ciencia, colectada en bosques húmedos montanos del municipio de Convención a 1.840 m s.n.m.</p>
+          <div class="pub-footer">
+            <span>📅 2023 · DOI: 10.11646</span>
+            <a href="#" class="pub-link">Ver publicación →</a>
+          </div>
+        </div>
+        <div class="pub-card" role="listitem" data-search="lista flora vascular norte santander inventario">
+          <div class="pub-type">Capítulo · Florística</div>
+          <h3>Lista comentada de la flora vascular de Norte de Santander: avances y actualización</h3>
+          <div class="pub-authors">Villanueva, L., Rojas, C. & Castro, F.</div>
+          <div class="pub-journal">Biota Colombiana · 2022, 23(2)</div>
+          <p class="pub-abstract">Actualización del catálogo florístico departamental con 620 especies vasculares, incluyendo 18 nuevos registros para el departamento.</p>
+          <div class="pub-footer">
+            <span>📅 2022 · Acceso abierto</span>
+            <a href="#" class="pub-link">Ver publicación →</a>
+          </div>
+        </div>
+        <div class="pub-card" role="listitem" data-search="etnobotanica barí medicinales villanueva">
+          <div class="pub-type">Artículo · Etnobotánica</div>
+          <h3>Conocimiento y uso de plantas medicinales en comunidades Barí del Catatumbo</h3>
+          <div class="pub-authors">Villanueva, L. & Arias, T.</div>
+          <div class="pub-journal">Journal of Ethnopharmacology · 2022, vol. 295</div>
+          <p class="pub-abstract">Documentación etnofarmacológica de 68 especies de uso medicinal entre los Barí, con énfasis en plantas para el tratamiento de enfermedades tropicales.</p>
+          <div class="pub-footer">
+            <span>📅 2022 · DOI: 10.1016/j.jep</span>
+            <a href="#" class="pub-link">Ver publicación →</a>
+          </div>
+        </div>
+        <div class="pub-card" role="listitem" data-search="orquideas epifitas orchidaceae cambo climatico modelos">
+          <div class="pub-type">Artículo · Ecología</div>
+          <h3>Distribución potencial de Orchidaceae epífitas bajo escenarios de cambio climático en Norte de Santander</h3>
+          <div class="pub-authors">Rojas, C., Pinzón, A. & Gómez, R.</div>
+          <div class="pub-journal">Caldasia · 2021, 43(2): 284–298</div>
+          <p class="pub-abstract">Modelos de distribución con MaxEnt para 45 especies de orquídeas; el 60% experimentaría reducción superior al 30% de su área óptima bajo RCP 8.5.</p>
+          <div class="pub-footer">
+            <span>📅 2021 · Acceso abierto</span>
+            <a href="#" class="pub-link">Ver publicación →</a>
+          </div>
+        </div>
+        <div class="pub-card" role="listitem" data-search="briofitos musgos paramo santurban hernandez">
+          <div class="pub-type">Nota · Briología</div>
+          <h3>Nuevos registros de briófitos para Colombia en el páramo de Santurbán</h3>
+          <div class="pub-authors">Hernández, J. & Torres, M.</div>
+          <div class="pub-journal">Cryptogamie, Bryologie · 2023, 44(8)</div>
+          <p class="pub-abstract">Cinco nuevos registros de musgos pleurocarpos para Colombia, con descripción de hábitat y fotografías de esporofitos en estado fértil.</p>
+          <div class="pub-footer">
+            <span>📅 2023 · DOI: 10.5252</span>
+            <a href="#" class="pub-link">Ver publicación →</a>
+          </div>
+        </div>
+        <div class="pub-card" role="listitem" data-search="guia campo flora catatumbo pinzon educacion">
+          <div class="pub-type">Libro · Divulgación</div>
+          <h3>Guía de campo de la flora del Catatumbo: 150 especies ilustradas</h3>
+          <div class="pub-authors">Pinzón, A., Rojas, C. & Villanueva, L.</div>
+          <div class="pub-journal">Editorial Universidad de Pamplona · 2020</div>
+          <p class="pub-abstract">Guía ilustrada con fotografías a color, claves de identificación simplificadas y datos ecológicos de 150 especies representativas del Catatumbo.</p>
+          <div class="pub-footer">
+            <span>📅 2020 · ISBN: 978-958-</span>
+            <a href="#" class="pub-link">Ver publicación →</a>
+          </div>
+        </div>
+      </div>
+      <p id="pubNoResult" style="display:none;text-align:center;color:var(--muted);padding:2rem;font-style:italic;">No se encontraron publicaciones con ese criterio de búsqueda.</p>
+    </div>
+  </section>
+</article>
+
+<!-- ═══ INSTITUCIONAL ═══ -->
+<article id="page-institucional" class="page" aria-labelledby="institucional-title">
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Red de colaboración</span>
+        <h2 class="section-title" id="institucional-title">Presencia Institucional</h2>
+        <p class="section-subtitle">El HECASA hace parte de redes nacionales e internacionales de investigación y conservación.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="institucional-grid" role="list">
+        <div class="inst-card" role="listitem">
+          <div class="inst-logo" role="img" aria-label="Universidad de Pamplona">🏛</div>
+          <div class="inst-type">Institución sede</div>
+          <h3>Universidad de Pamplona</h3>
+          <p>Casa de estudios anfitriona del Herbario HECASA desde 1986.</p>
+        </div>
+        <div class="inst-card" role="listitem">
+          <div class="inst-logo" role="img" aria-label="Instituto Humboldt">🦋</div>
+          <div class="inst-type">Aliado nacional</div>
+          <h3>Instituto Humboldt</h3>
+          <p>Intercambio de especímenes, datos y participación en el SIB Colombia.</p>
+        </div>
+        <div class="inst-card" role="listitem">
+          <div class="inst-logo" role="img" aria-label="GBIF">🌐</div>
+          <div class="inst-type">Red internacional</div>
+          <h3>GBIF</h3>
+          <p>Publicación de datos de biodiversidad en la red global de información sobre biodiversidad.</p>
+        </div>
+        <div class="inst-card" role="listitem">
+          <div class="inst-logo" role="img" aria-label="CORPONOR">🌊</div>
+          <div class="inst-type">Autoridad ambiental</div>
+          <h3>CORPONOR</h3>
+          <p>Corporación Autónoma Regional de Norte de Santander. Permiso de recolección e investigación conjunta.</p>
+        </div>
+        <div class="inst-card" role="listitem">
+          <div class="inst-logo" role="img" aria-label="Jardín Botánico de Bogotá">🌷</div>
+          <div class="inst-type">Aliado nacional</div>
+          <h3>Jardín Botánico de Bogotá</h3>
+          <p>Intercambio de duplicados, consulta de colecciones y capacitación de curadorescolaboración científica.</p>
+        </div>
+        <div class="inst-card" role="listitem">
+          <div class="inst-logo" role="img" aria-label="Universidad Nacional">🎓</div>
+          <div class="inst-type">Aliado académico</div>
+          <h3>Unal – Herbario Nacional</h3>
+          <p>Red de herbarios nacionales, préstamo de tipos nomenclaturales y revisiones taxonómicas.</p>
+        </div>
+        <div class="inst-card" role="listitem">
+          <div class="inst-logo" role="img" aria-label="IAVH">🔬</div>
+          <div class="inst-type">Proyecto conjunto</div>
+          <h3>Minciencias – Colombia</h3>
+          <p>Financiación de proyectos de investigación, grupos y semilleros reconocidos por el Sistema Nacional.</p>
+        </div>
+        <div class="inst-card" role="listitem">
+          <div class="inst-logo" role="img" aria-label="Missouri Botanical Garden">🌺</div>
+          <div class="inst-type">Red internacional</div>
+          <h3>Missouri Bot. Garden</h3>
+          <p>Acceso a Tropicos, intercambio de especímenes e identificación de familias complejas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+
+<!-- ═══ CONTACTO ═══ -->
+<article id="page-contacto" class="page" aria-labelledby="contacto-title">
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Escríbenos</span>
+        <h2 class="section-title" id="contacto-title">Contacto</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="contacto-grid">
+        <div class="contacto-info">
+          <h3>¿Tienes preguntas o deseas colaborar?</h3>
+          <p style="color:var(--text-soft);margin-bottom:2rem;font-style:italic;font-family:var(--font-heading);">Nuestro equipo está disponible para atender consultas, solicitudes de préstamos, asesorías académicas y propuestas de investigación conjunta.</p>
+          <div class="contacto-item">
+            <div class="contacto-icon">📍</div>
+            <div>
+              <strong>Dirección</strong>
+              <span>Edificio de Laboratorios, Bloque B, Oficina 204<br>Universidad de Pamplona, Norte de Santander</span>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-icon">📧</div>
+            <div>
+              <strong>Correo electrónico</strong>
+              <span>herbario.hecasa@unipamplona.edu.co</span>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-icon">📞</div>
+            <div>
+              <strong>Teléfono</strong>
+              <span>(7) 568-4000 ext. 142<br>Lunes a viernes, 8:00 AM – 5:00 PM</span>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-icon">🕐</div>
+            <div>
+              <strong>Horario de atención</strong>
+              <span>Lunes a viernes: 8:00 AM – 12:00 PM / 2:00 PM – 5:00 PM<br>Sábados previa cita</span>
+            </div>
+          </div>
+        </div>
+        <div class="contacto-form-wrapper">
+          <h3>Envíanos un mensaje</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-nombre">Nombre</label>
+              <input type="text" id="c-nombre" placeholder="Tu nombre completo" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="c-email">Correo electrónico</label>
+              <input type="email" id="c-email" placeholder="tu@correo.com" autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-institucion">Institución / Afiliación</label>
+            <input type="text" id="c-institucion" placeholder="Universidad, empresa u organización" />
+          </div>
+          <div class="form-group">
+            <label for="c-asunto">Asunto</label>
+            <select id="c-asunto">
+              <option value="">Selecciona un tema…</option>
+              <option>Solicitud de identificación botánica</option>
+              <option>Préstamo de especímenes</option>
+              <option>Consulta de colección</option>
+              <option>Propuesta de investigación</option>
+              <option>Información de servicios</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="c-mensaje">Mensaje</label>
+            <textarea id="c-mensaje" placeholder="Describe tu consulta o propuesta…"></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="submitForm()">Enviar mensaje 🌿</button>
+          <div class="form-success" id="formSuccess">✅ ¡Mensaje enviado! Te contactaremos pronto.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-text">🌿 Herbario HECASA</div>
+        <p class="footer-tagline">Herbario Catatumbo Sarare<br>Universidad de Pamplona</p>
+        <p style="font-size:.88rem;color:rgba(229,218,195,.45);line-height:1.6;">Preservando el patrimonio botánico del norte de Santander para las generaciones presentes y futuras.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#" onclick="navigate('inicio')">Inicio</a></li>
+          <li><a href="#" onclick="navigate('historia')">Historia</a></li>
+          <li><a href="#" onclick="navigate('servicios')">Servicios</a></li>
+          <li><a href="#" onclick="navigate('recoleccion')">Recolección</a></li>
+          <li><a href="#" onclick="navigate('equipo')">Equipo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Investigación</h4>
+        <ul>
+          <li><a href="#" onclick="navigate('eventos')">Eventos</a></li>
+          <li><a href="#" onclick="navigate('proyectos')">Proyectos</a></li>
+          <li><a href="#" onclick="navigate('publicaciones')">Publicaciones</a></li>
+          <li><a href="#" onclick="navigate('institucional')">Alianzas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:herbario.hecasa@unipamplona.edu.co">herbario.hecasa@<br>unipamplona.edu.co</a></li>
+          <li><a href="#">(7) 568-4000 ext. 142</a></li>
+          <li><a href="#" onclick="navigate('contacto')">Formulario de contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Herbario HECASA – Universidad de Pamplona. Todos los derechos reservados.</span>
+      <span>Diseñado con 🌿 para la ciencia botánica</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">↑</button>
+
+<script>
+  // ── NAVIGATION ──
+  function navigate(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + page);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-page]').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === page);
+    });
+    document.querySelectorAll('.mobile-menu a').forEach(a => {
+      a.classList.toggle('active', a.textContent.toLowerCase().includes(page));
+    });
+    closeMobileMenu();
+    // Update document title for SEO-like UX
+    const titles = {
+      inicio: 'Inicio',
+      historia: 'Historia',
+      servicios: 'Servicios',
+      recoleccion: 'Recolección de Ejemplares',
+      equipo: 'Equipo de Trabajo',
+      eventos: 'Eventos',
+      proyectos: 'Proyectos Activos',
+      publicaciones: 'Publicaciones',
+      institucional: 'Presencia Institucional',
+      contacto: 'Contacto'
+    };
+    document.title = (titles[page] || page) + ' · Herbario HECASA – Universidad de Pamplona';
+    return false;
+  }
+
+  // ── DARK MODE ──
+  function toggleDark() {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = isDark ? '' : 'dark';
+    document.getElementById('darkBtn').textContent = isDark ? '🌙' : '☀️';
+    localStorage.setItem('hecasa-theme', isDark ? 'light' : 'dark');
+  }
+  // Restore saved theme
+  if (localStorage.getItem('hecasa-theme') === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('darkBtn');
+      if (btn) btn.textContent = '☀️';
+    });
+  }
+
+  // ── MOBILE MENU ──
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // ── NAVBAR SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+    document.getElementById('back-top').classList.toggle('visible', window.scrollY > 300);
+  });
+
+  // ── EVENTOS FILTER ──
+  function filterEventos(tipo, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.evento-card').forEach(card => {
+      if (tipo === 'all') {
+        card.style.display = '';
+      } else {
+        const matchTipo = card.dataset.tipo === tipo;
+        const matchEstado = card.dataset.estado === tipo;
+        card.style.display = (matchTipo || matchEstado) ? '' : 'none';
+      }
+    });
+  }
+
+  // ── PUB SEARCH ──
+  function searchPubs(query) {
+    const q = query.toLowerCase().trim();
+    const cards = document.querySelectorAll('#pubGrid .pub-card');
+    let found = 0;
+    cards.forEach(card => {
+      const text = (card.dataset.search || '') + ' ' + card.textContent.toLowerCase();
+      const match = !q || text.includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) found++;
+    });
+    document.getElementById('pubNoResult').style.display = found === 0 ? 'block' : 'none';
+  }
+
+  // ── CONTACT FORM ──
+  function submitForm() {
+    const nombre = document.getElementById('c-nombre').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const mensaje = document.getElementById('c-mensaje').value.trim();
+    if (!nombre || !email || !mensaje) {
+      alert('Por favor completa al menos nombre, correo y mensaje.');
+      return;
+    }
+    document.getElementById('formSuccess').style.display = 'block';
+    ['c-nombre','c-email','c-institucion','c-asunto','c-mensaje'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    setTimeout(() => {
+      document.getElementById('formSuccess').style.display = 'none';
+    }, 5000);
+  }
+
+  // ── PREVENT DEFAULT ON NAV LINKS ──
+  document.querySelectorAll('a[onclick]').forEach(a => {
+    a.addEventListener('click', e => e.preventDefault());
+  });
+</script>
+</body>
+</html>
